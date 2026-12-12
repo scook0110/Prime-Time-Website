@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Time | After Hours</title>
+<style>
+  :root {
+    --bg: #0a0810;
+    --bg-card: #12101a;
+    --blue: #00e5ff;
+    --pink: #ff2d92;
+    --purple: #a855f7;
+    --text: #f0eef5;
+    --muted: #a09ab0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(10,8,16,0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .logo {
+    font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .nav a { color: var(--text); margin-left: 1.5rem; font-size: 0.9rem; opacity: 0.85; }
+  .nav a:hover { opacity: 1; color: var(--pink); }
+
+  /* Zoom Hero */
+  .zoom-hero {
+    height: 100vh;
+    position: relative;
+  }
+  .zoom-sticky {
+    position: sticky; top: 0; height: 100vh;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .zoom-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transform: scale(1);
+    transition: transform 0.1s linear;
+    filter: brightness(0.55) saturate(1.2);
+  }
+  .zoom-content {
+    position: relative; z-index: 2; text-align: center; padding: 2rem;
+    max-width: 900px;
+  }
+  .zoom-content h1 {
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900; letter-spacing: -0.04em; line-height: 0.9;
+    background: linear-gradient(90deg, var(--blue), #fff, var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 40px rgba(0,229,255,0.3);
+  }
+  .zoom-content p {
+    margin-top: 1.5rem; font-size: 1.25rem; color: #ddd;
+    max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+  .cta {
+    display: inline-block; margin-top: 2rem; padding: 0.9rem 2.2rem;
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    color: #000; font-weight: 700; border-radius: 999px;
+    box-shadow: 0 0 30px rgba(0,229,255,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(255,45,146,0.5); }
+
+  /* Marquee */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 1rem 0; background: #0e0c14;
+  }
+  .marquee {
+    display: flex; gap: 3rem; white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--pink);
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+  h2 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800;
+    margin-bottom: 1rem; letter-spacing: -0.03em;
+  }
+  .sub { color: var(--muted); margin-bottom: 3rem; font-size: 1.1rem; }
+
+  /* Stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin: 2rem 0 4rem;
+  }
+  .stat {
+    background: var(--bg-card); padding: 2rem; border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 2.8rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--blue), var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stat span { display: block; color: var(--muted); margin-top: 0.4rem; font-size: 0.9rem; }
+
+  /* Grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .card {
+    background: var(--bg-card); border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card img { width: 100%; height: 200px; object-fit: cover; }
+  .card div { padding: 1.2rem; }
+  .card h3 { margin-bottom: 0.4rem; }
+
+  /* Form */
+  form { display: grid; gap: 1rem; max-width: 500px; }
+  input, textarea, select {
+    background: #16141e; border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text); padding: 0.9rem 1rem; border-radius: 10px; font: inherit;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--blue); }
+  button[type="submit"] {
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    color: #fff; border: none; padding: 1rem; border-radius: 10px;
+    font-weight: 700; cursor: pointer; font-size: 1rem;
+  }
+  button[type="submit"]:hover { opacity: 0.9; }
+
+  footer {
+    text-align: center; padding: 3rem 1rem; color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.85rem;
+  }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(30px); animation: reveal 0.8s ease forwards; }
+  @keyframes reveal { to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">PRIME TIME</div>
+    <div>
+      <a href="#lifestyle">Lifestyle</a>
+      <a href="#stories">Stories</a>
+      <a href="#job">The Job</a>
+      <a href="#apply">Apply</a>
+    </div>
+  </nav>
+
+  <!-- Scroll Zoom Hero -->
+  <div class="zoom-hero" id="zoomHero">
+    <div class="zoom-sticky">
+      <video id="zoomBg" autoplay muted loop playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.55) saturate(1.2);">
+        <source src="https://videos.pexels.com/video-files/18126746/18126746-hd_1920_1080_30fps.mp4#t=7" type="video/mp4">
+      </video>
+      <div class="zoom-content">
+        <h1>AFTER<br>HOURS</h1>
+        <p>Serious money. Serious lifestyle. Door-to-door solar in Houston — without the ordinary grind.</p>
+        <a href="#apply" class="cta">Apply Now</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span>PRIME TIME</span><span>HOUSTON</span><span>AFTER HOURS</span><span>SERIOUS MONEY</span>
+      <span>PRIME TIME</span><span>HOUSTON</span><span>AFTER HOURS</span><span>SERIOUS MONEY</span>
+    </div>
+  </div>
+
+  <section id="lifestyle">
+    <h2 class="reveal">The Lifestyle</h2>
+    <p class="sub reveal">We don’t sell the job. We sell what the money makes possible.</p>
+    <div class="grid">
+      <div class="card reveal">
+        <img src="imagine_images/c012df06-07a9-4aa8-b4cc-24173c569940.jpg" alt="Rooftop night">
+        <div><h3>Nights Out</h3><p>Rooftops, cars, and the kind of nights that make the day worth it.</p></div>
+      </div>
+      <div class="card reveal">
+        <img src="imagine_images/a81b9adc-8fcd-41fa-8739-d013178eb366.jpg" alt="Lifestyle">
+        <div><h3>Freedom</h3><p>Control your schedule. Control your income. Live on your terms.</p></div>
+      </div>
+      <div class="card reveal">
+        <img src="imagine_images/c012df06-07a9-4aa8-b4cc-24173c569940.jpg" alt="Team">
+        <div><h3>The Team</h3><p>High performers who actually like each other. After-hours energy all day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <h2 class="reveal">Success Stories</h2>
+    <p class="sub reveal">Real numbers from the team. (Placeholders — you’ll replace with your actual stats.)</p>
+    <div class="stats">
+      <div class="stat"><div class="num" data-target="120">0</div><span>Top rep monthly</span></div>
+      <div class="stat"><div class="num" data-target="45">0</div><span>Average first 90 days</span></div>
+      <div class="stat"><div class="num" data-target="8">0</div><span>Team trips / year</span></div>
+      <div class="stat"><div class="num" data-target="200">0</div><span>Active reps</span></div>
+    </div>
+    <p style="color:var(--muted); font-size:0.9rem;">Note: Replace these with your real income and team numbers. No invented claims.</p>
+  </section>
+
+  <section id="job">
+    <h2 class="reveal">The Job & Pay</h2>
+    <p class="sub reveal">Door-to-door solar sales with Sunrun in Houston. Straightforward work, serious upside.</p>
+    <div class="grid">
+      <div class="card" style="padding:1.5rem;">
+        <h3>What You Do</h3>
+        <p>Knock doors, present solar, close deals. Training provided. Most of the day is outside talking to homeowners.</p>
+      </div>
+      <div class="card" style="padding:1.5rem;">
+        <h3>Pay Structure</h3>
+        <p>Commission-based with strong overrides as you grow a team. You’ll write the exact numbers — this is the placeholder section.</p>
+      </div>
+      <div class="card" style="padding:1.5rem;">
+        <h3>Growth Path</h3>
+        <p>Start as a rep → team lead → run your own office. Clear steps, real ownership.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="growth">
+    <h2 class="reveal">Growth Plan</h2>
+    <p class="sub reveal">You’ll supply the exact plan. Here’s the structure ready for your copy.</p>
+    <ol style="max-width:600px; color:var(--muted); line-height:1.8;">
+      <li>Week 1–2: Training & first doors</li>
+      <li>Month 1: Consistent closes</li>
+      <li>Month 2–3: Building your team</li>
+      <li>Beyond: Leadership & residual</li>
+    </ol>
+  </section>
+
+  <section id="apply">
+    <h2 class="reveal">Apply</h2>
+    <p class="sub reveal">Ready for after hours? Drop your info.</p>
+    <form onsubmit="event.preventDefault(); alert('Application received (demo). Connect a real form later.');">
+      <input type="text" placeholder="Full name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="tel" placeholder="Phone" required>
+      <select>
+        <option>How soon can you start?</option>
+        <option>Immediately</option>
+        <option>Within 2 weeks</option>
+        <option>This month</option>
+      </select>
+      <textarea rows="4" placeholder="Why Prime Time?"></textarea>
+      <button type="submit">Submit Application</button>
+    </form>
+  </section>
+
+  <footer>
+    Prime Time · Houston, TX · Selling Sunrun<br>
+    After Hours
+  </footer>
+
+<script>
+  const bg = document.getElementById('zoomBg');
+  bg.addEventListener('loadedmetadata', () => { if (bg.currentTime < 7) bg.currentTime = 7; });
+
+  // Count-up stats
+  const nums = document.querySelectorAll('.num');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = target / 40;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target + (el.dataset.target > 10 ? 'k' : '');
+            clearInterval(timer);
+          } else {
+            el.textContent = Math.floor(current) + (el.dataset.target > 10 ? 'k' : '');
+          }
+        }, 30);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  nums.forEach(n => observer.observe(n));
+
+  // Simple reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+  });
+  reveals.forEach(r => revObs.observe(r));
+</script>
+</body>
+</html>
