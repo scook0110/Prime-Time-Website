@@ -1,316 +1,674 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prime Time | After Hours</title>
+<meta name="description" content="Prime Time is a Houston solar sales team selling Sunrun. Serious money, serious lifestyle. See the stories, the job, the growth plan, and apply.">
+<meta name="theme-color" content="#07061A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  :root {
-    --bg: #0a0810;
-    --bg-card: #12101a;
-    --blue: #00e5ff;
-    --pink: #ff2d92;
-    --purple: #a855f7;
-    --text: #f0eef5;
-    --muted: #a09ab0;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.5;
-    overflow-x: hidden;
-  }
-  a { color: var(--blue); text-decoration: none; }
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1rem 2rem;
-    background: rgba(10,8,16,0.7);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-  }
-  .logo {
-    font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em;
-    background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .nav a { color: var(--text); margin-left: 1.5rem; font-size: 0.9rem; opacity: 0.85; }
-  .nav a:hover { opacity: 1; color: var(--pink); }
+/* =========================================================
+   AFTER HOURS design tokens
+   Midnight ground, laser blue → ultra violet → hot pink.
+   Syne 800 for display, Inter for everything else.
+   ========================================================= */
+:root{
+  --midnight:#07061A;   /* page ground */
+  --deep:#0E0C2A;       /* raised surfaces */
+  --haze:#17143D;       /* hover / slot fill */
+  --line:#23214A;
+  --line-soft:rgba(232,236,255,.09);
+  --ink:#E8ECFF;        /* primary text */
+  --mute:#A9AEDB;       /* secondary text */
+  --dim:#7D82B5;
+  --blue:#2D6BFF;
+  --violet:#8B3DFF;
+  --pink:#FF2E9A;
+  --neon:linear-gradient(110deg,var(--blue) 0%,var(--violet) 52%,var(--pink) 100%);
+  --neon-v:linear-gradient(180deg,var(--blue),var(--violet) 55%,var(--pink));
+  --display:"Syne","Avenir Next",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --wrap:1200px;
+  --gl:max(20px,env(safe-area-inset-left,0px));
+  --gr:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--midnight);overflow-x:clip}
+body{background:var(--midnight);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--pink);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.eyebrow b{color:var(--pink);font-weight:600}
+.neon{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ph{color:var(--dim);font-style:italic}
 
-  /* Zoom Hero */
-  .zoom-hero {
-    height: 100vh;
-    position: relative;
-  }
-  .zoom-sticky {
-    position: sticky; top: 0; height: 100vh;
-    overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .zoom-bg {
-    position: absolute; inset: 0;
-    background-size: cover; background-position: center;
-    transform: scale(1);
-    transition: transform 0.1s linear;
-    filter: brightness(0.55) saturate(1.2);
-  }
-  .zoom-content {
-    position: relative; z-index: 2; text-align: center; padding: 2rem;
-    max-width: 900px;
-  }
-  .zoom-content h1 {
-    font-size: clamp(3rem, 8vw, 7rem);
-    font-weight: 900; letter-spacing: -0.04em; line-height: 0.9;
-    background: linear-gradient(90deg, var(--blue), #fff, var(--pink));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    text-shadow: 0 0 40px rgba(0,229,255,0.3);
-  }
-  .zoom-content p {
-    margin-top: 1.5rem; font-size: 1.25rem; color: #ddd;
-    max-width: 600px; margin-left: auto; margin-right: auto;
-  }
-  .cta {
-    display: inline-block; margin-top: 2rem; padding: 0.9rem 2.2rem;
-    background: linear-gradient(90deg, var(--blue), var(--purple));
-    color: #000; font-weight: 700; border-radius: 999px;
-    box-shadow: 0 0 30px rgba(0,229,255,0.4);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .cta:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(255,45,146,0.5); }
+/* ---------- logo (placeholder until the final mark is picked) ---------- */
+.mark{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center}
+.mark::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--blue),var(--violet),var(--pink),var(--blue));-webkit-mask:radial-gradient(circle,transparent 17px,#000 18px);mask:radial-gradient(circle,transparent 17px,#000 18px);animation:spin 9s linear infinite}
+.mark span{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.06em;line-height:1;margin-top:-3px}
+.mark i,.word i{font-style:normal;color:var(--pink)}
+.word{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.03em}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-  /* Marquee */
-  .marquee-wrap {
-    overflow: hidden; border-top: 1px solid rgba(255,255,255,0.08);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    padding: 1rem 0; background: #0e0c14;
-  }
-  .marquee {
-    display: flex; gap: 3rem; white-space: nowrap;
-    animation: marquee 25s linear infinite;
-    font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--pink);
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(7,6,26,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line-soft)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{font-size:.9rem;font-weight:500;color:var(--mute);transition:color .2s;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--neon);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav ul a:hover{color:var(--ink)}.nav ul a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:.95rem;border-radius:999px;padding:13px 24px;border:1px solid transparent;cursor:pointer;font-family:var(--body);transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn-neon{background:var(--neon);color:#fff;box-shadow:0 10px 36px -10px rgba(139,61,255,.85)}
+.btn-neon:hover{box-shadow:0 14px 44px -8px rgba(255,46,154,.75)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(7,6,26,.3);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:var(--deep)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;place-items:center}
+.burger svg{width:20px;height:20px}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+.progress i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--neon)}
+.sheet{position:fixed;inset:0;z-index:49;background:rgba(7,6,26,.96);backdrop-filter:blur(18px);display:grid;align-content:center;gap:10px;padding:0 var(--gr) 0 var(--gl);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet a{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,11vw,3.6rem);letter-spacing:-.04em;line-height:1.1}
+.sheet a:last-child{margin-top:18px}
+@media (max-width:880px){.nav ul,.nav .cta-top{display:none}.burger{display:grid}}
 
-  section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
-  h2 {
-    font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800;
-    margin-bottom: 1rem; letter-spacing: -0.03em;
-  }
-  .sub { color: var(--muted); margin-bottom: 3rem; font-size: 1.1rem; }
+/* ---------- hero: sticky, zooms out of the video as you scroll ---------- */
+.hero{position:relative;height:165vh}
+.hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-3;transform-origin:50% 50%;will-change:transform}
+.hero-media video{width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.25) hue-rotate(-8deg)}
+/* animated neon sky: shows behind/instead of the video */
+.sky{position:absolute;inset:-20%;z-index:-4;background:
+  radial-gradient(35% 40% at 25% 35%,rgba(45,107,255,.55),transparent 70%),
+  radial-gradient(35% 45% at 75% 30%,rgba(139,61,255,.55),transparent 70%),
+  radial-gradient(45% 40% at 55% 85%,rgba(255,46,154,.45),transparent 70%),var(--midnight);
+  animation:drift 18s ease-in-out infinite alternate}
+.hero-stage::after{content:"";position:absolute;inset:0;z-index:-2;background:
+  linear-gradient(180deg,rgba(7,6,26,.55) 0%,rgba(7,6,26,.1) 35%,rgba(7,6,26,.25) 65%,var(--midnight) 100%),
+  repeating-linear-gradient(180deg,transparent 0 3px,rgba(7,6,26,.18) 3px 4px)}
+.hero-copy{text-align:center;padding:0 var(--gr) 0 var(--gl);display:grid;justify-items:center;gap:26px;will-change:transform,opacity}
+.hero h1{font-size:clamp(3.4rem,18.5vw,11.5rem);line-height:.84;letter-spacing:-.055em}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .l>span{display:inline-block;animation:rise 1.2s var(--ease) both}
+.hero h1 .l:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .l:nth-child(2)>span{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{max-width:36rem;font-size:clamp(1.05rem,1.6vw,1.25rem);color:#D2D6F5}
+.hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.fade{animation:fadeUp 1s var(--ease) both;animation-delay:calc(var(--i,0)*110ms + 350ms)}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(7,6,26,.4);backdrop-filter:blur(6px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:pulse 2.4s ease-in-out infinite}
+.scrollcue{position:absolute;bottom:28px;left:50%;translate:-50% 0;width:24px;height:38px;border:1.5px solid var(--mute);border-radius:14px;opacity:.7}
+.scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--ink);translate:-50% 0;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(3%,-4%) rotate(6deg)}100%{transform:translate(-4%,3%) rotate(-5deg)}}
 
-  /* Stats */
-  .stats {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem; margin: 2rem 0 4rem;
-  }
-  .stat {
-    background: var(--bg-card); padding: 2rem; border-radius: 16px;
-    border: 1px solid rgba(255,255,255,0.06);
-    text-align: center;
-  }
-  .stat .num {
-    font-size: 2.8rem; font-weight: 800;
-    background: linear-gradient(90deg, var(--blue), var(--pink));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .stat span { display: block; color: var(--muted); margin-top: 0.4rem; font-size: 0.9rem; }
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line-soft);padding-block:24px;position:relative;z-index:2;background:var(--midnight)}
+.track{display:flex;align-items:center;gap:40px;width:max-content;animation:marq 34s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.4vw,3.2rem);text-transform:lowercase;letter-spacing:-.04em;white-space:nowrap;line-height:1}
+.track span:nth-child(4n+1){background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.track span:nth-child(4n+3){color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+.track i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 16px var(--pink)}
+@keyframes marq{to{transform:translateX(-50%)}}
 
-  /* Grid */
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.2rem;
-  }
-  .card {
-    background: var(--bg-card); border-radius: 16px; overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.06);
-    transition: transform 0.3s;
-  }
-  .card:hover { transform: translateY(-4px); }
-  .card img { width: 100%; height: 200px; object-fit: cover; }
-  .card div { padding: 1.2rem; }
-  .card h3 { margin-bottom: 0.4rem; }
+/* ---------- sections ---------- */
+section.block{padding-block:clamp(90px,12vw,150px);position:relative}
+.head{display:grid;gap:18px;margin-bottom:56px;max-width:60rem}
+.head h2{font-size:clamp(2.2rem,5vw,4.2rem)}
+.head p{color:var(--mute);font-size:1.1rem;max-width:38rem}
+.glowbg::before{content:"";position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;left:50%;top:10%;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgba(139,61,255,.18),rgba(45,107,255,.06) 45%,transparent 70%);z-index:-1;pointer-events:none;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.5}}
 
-  /* Form */
-  form { display: grid; gap: 1rem; max-width: 500px; }
-  input, textarea, select {
-    background: #16141e; border: 1px solid rgba(255,255,255,0.1);
-    color: var(--text); padding: 0.9rem 1rem; border-radius: 10px; font: inherit;
-  }
-  input:focus, textarea:focus { outline: none; border-color: var(--blue); }
-  button[type="submit"] {
-    background: linear-gradient(90deg, var(--pink), var(--purple));
-    color: #fff; border: none; padding: 1rem; border-radius: 10px;
-    font-weight: 700; cursor: pointer; font-size: 1rem;
-  }
-  button[type="submit"]:hover { opacity: 0.9; }
+/* lifestyle bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(240px,auto);gap:18px}
+.tile{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line-soft);min-height:240px;display:flex;align-items:flex-end;isolation:isolate;min-width:0}
+.t-big{grid-column:span 2;grid-row:span 2;min-height:500px}
+.t-wide{grid-column:span 2}
+.tile .bg{position:absolute;inset:-20%;z-index:-2;background:
+  radial-gradient(40% 50% at 30% 70%,rgba(45,107,255,.8),transparent 70%),
+  radial-gradient(45% 55% at 75% 35%,rgba(139,61,255,.75),transparent 70%),
+  radial-gradient(50% 60% at 50% 105%,rgba(255,46,154,.75),transparent 70%),var(--haze);
+  animation:drift 16s ease-in-out infinite alternate;transition:transform 1.2s var(--ease)}
+.tile .b2{animation-duration:19s;animation-delay:-4s;filter:hue-rotate(25deg)}
+.tile .b3{animation-duration:14s;animation-delay:-8s;filter:hue-rotate(-30deg)}
+.tile .b4{animation-duration:21s;animation-delay:-2s;filter:hue-rotate(12deg) saturate(.9)}
+.tile.has-img .bg{animation:none;background-size:cover;background-position:center;inset:0;filter:saturate(1.1)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(7,6,26,.9))}
+.tile:hover .bg{transform:scale(1.07)}
+.tile .txt{padding:28px;display:grid;gap:6px}
+.tile h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+.t-big h3{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.tile p{color:rgba(232,236,255,.82);max-width:30rem}
+.chip{position:absolute;top:18px;left:18px;font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1px dashed rgba(232,236,255,.4);border-radius:999px;padding:5px 11px;background:rgba(7,6,26,.35);backdrop-filter:blur(6px)}
+.tile.has-img .chip{display:none}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.t-big{grid-column:span 2;min-height:400px}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.t-big,.t-wide{grid-column:auto;grid-row:auto}.t-big{min-height:380px}}
 
-  footer {
-    text-align: center; padding: 3rem 1rem; color: var(--muted);
-    border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.85rem;
-  }
+/* success stories */
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);border-radius:28px;overflow:hidden;border:1px solid var(--line-soft);background:var(--deep)}
+.portrait{position:relative;min-height:340px;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 110%,rgba(139,61,255,.6),transparent 70%),repeating-linear-gradient(180deg,transparent 0 3px,rgba(255,255,255,.025) 3px 4px),var(--haze);background-size:cover;background-position:center}
+.portrait span{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:6px 12px}
+.portrait.has-img span{display:none}
+.feat-body{padding:46px clamp(24px,4vw,56px);display:grid;gap:18px;align-content:center;min-width:0}
+.feat-body h3{font-size:clamp(2rem,4vw,3.2rem)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.path div{display:grid;gap:2px}
+.path small,.stats dt{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.path b{font-family:var(--display);font-size:1.25rem}
+.arrow{width:56px;height:2px;background:var(--neon);position:relative}
+.arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:8px solid var(--pink);border-right:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);padding-top:22px}
+.stats div{display:grid;gap:4px;min-width:0}
+.stats dd,.mini .big b{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3vw,2.5rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.mini{border:1px solid var(--line-soft);border-radius:24px;padding:26px;display:grid;gap:16px;align-content:start;background:linear-gradient(180deg,var(--deep),transparent);transition:transform .4s var(--ease),border-color .3s,opacity .9s;min-width:0}
+.mini:hover{transform:translateY(-6px);border-color:rgba(255,46,154,.45)}
+.mini-top{display:flex;gap:14px;align-items:center}
+.portrait.sm{min-height:0;width:56px;height:56px;border-radius:50%;flex:none}
+.portrait.sm span{border:0;padding:0;font-size:.56rem}
+.mini h3{font-size:1.25rem;letter-spacing:-.02em}
+.from{font-size:.85rem;color:var(--mute)}
+.mini .big{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:14px}
+.mini .big small{font-size:.82rem;color:var(--mute)}
+@media (max-width:860px){.feat{grid-template-columns:1fr}.portrait{min-height:280px}.minis{grid-template-columns:1fr}}
+@media (max-width:480px){.stats{grid-template-columns:1fr 1fr}}
 
-  /* Reveal */
-  .reveal { opacity: 0; transform: translateY(30px); animation: reveal 0.8s ease forwards; }
-  @keyframes reveal { to { opacity: 1; transform: none; } }
+/* rep interview reels */
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.reel{display:grid;gap:16px;align-content:start;min-width:0}
+.frame{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--deep);border:1px solid var(--line-soft);transition:transform .5s var(--ease),box-shadow .5s}
+.reel:hover .frame{box-shadow:0 30px 70px -30px rgba(139,61,255,.75)}
+.frame video,.frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;background:#000}
+.slot{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:20px;background:radial-gradient(120% 70% at 50% 110%,rgba(255,46,154,.35),transparent 60%),radial-gradient(90% 60% at 50% -10%,rgba(45,107,255,.3),transparent 60%),repeating-linear-gradient(180deg,transparent 0 3px,rgba(255,255,255,.025) 3px 4px),var(--deep)}
+.play{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--neon);box-shadow:0 10px 40px -8px rgba(255,46,154,.8);transition:transform .25s}
+.reel:hover .play{transform:scale(1.1)}
+.play svg{width:22px;height:22px;margin-left:3px}
+.slot small{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.tag{position:absolute;top:14px;left:14px;font-size:.64rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:rgba(7,6,26,.7);border:1px solid var(--line);border-radius:999px;padding:5px 10px;z-index:2}
+.reel blockquote{font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.3;letter-spacing:-.01em}
+.reel .who{font-size:.88rem;color:var(--mute)}
+.reel .who strong{color:var(--ink)}
+@media (max-width:980px){.reels{grid-template-columns:repeat(2,1fr)}}
+
+/* the job & pay */
+.job{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;padding:34px 30px;border-radius:24px;background:linear-gradient(180deg,var(--deep),rgba(14,12,42,.2));border:1px solid var(--line-soft);display:grid;gap:14px;align-content:start;overflow:hidden;min-width:0;transition:transform .4s var(--ease),border-color .3s,opacity .9s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--neon)}
+.card:hover{transform:translateY(-6px);border-color:rgba(139,61,255,.5)}
+.card .n{font-family:var(--display);font-weight:800;font-size:.9rem;color:var(--pink)}
+.card h3{font-size:1.7rem;letter-spacing:-.025em}
+.card p{color:var(--mute)}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:.92rem}
+.ladder span{border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.ladder em{font-style:normal;color:var(--pink)}
+.facts{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-soft);border-radius:24px;overflow:hidden}
+.facts div{padding:24px 28px;display:grid;gap:4px}
+.facts div+div{border-left:1px solid var(--line-soft)}
+.facts dt{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.facts dd{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+@media (max-width:860px){.job,.facts{grid-template-columns:1fr}.facts div+div{border-left:0;border-top:1px solid var(--line-soft)}}
+
+/* growth plan */
+.arc{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.arc::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--neon);transform-origin:0 50%;transition:transform 1.6s var(--ease) .3s;box-shadow:0 0 18px rgba(139,61,255,.6)}
+.arc.pre{opacity:1!important;transform:none!important}
+.arc.pre::before{transform:scaleX(0)}
+.phase{position:relative;display:grid;gap:14px;align-content:start;min-width:0}
+.dot{width:56px;height:56px;border-radius:50%;background:var(--midnight);border:2px solid var(--violet);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--ink);position:relative;z-index:1}
+.phase:last-child .dot{background:var(--neon);border-color:transparent;box-shadow:0 0 30px rgba(255,46,154,.6)}
+.phase .when{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.phase h3{font-size:1.5rem;letter-spacing:-.02em}
+.phase ul{list-style:none;display:grid;gap:8px}
+.phase li{padding-left:18px;position:relative;color:var(--mute);font-size:.95rem}
+.phase li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--pink)}
+.plan-note{margin-top:52px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;border:1px dashed var(--line);border-radius:20px;padding:22px 26px}
+.plan-note p{color:var(--mute);max-width:40rem}
+@media (max-width:900px){
+  .arc{grid-template-columns:1fr;gap:36px;padding-left:76px}
+  .arc::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto;background:var(--neon-v);transform-origin:50% 0}
+  .arc.pre::before{transform:scaleY(0)}
+  .dot{position:absolute;left:-76px;top:-6px}
+}
+
+/* apply */
+.join .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
+.join h2{font-size:clamp(2.4rem,5vw,4.2rem)}
+.join .copy{display:grid;gap:22px;align-content:start}
+.join .copy p{color:var(--mute);font-size:1.1rem;max-width:30rem}
+.checks{list-style:none;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px rgba(255,46,154,.6)}
+form{position:relative;background:var(--deep);border:1px solid var(--line-soft);border-radius:26px;padding:32px;display:grid;gap:16px}
+form::before{content:"";position:absolute;inset:-1px;border-radius:27px;padding:1px;background:var(--neon);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:.84rem;font-weight:600;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--midnight);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,61,255,.25)}
+textarea{min-height:96px;resize:vertical}
+form .btn{width:100%;padding-block:15px;font-size:1rem}
+.form-msg{font-size:.92rem;color:var(--pink);min-height:1.4em}
+@media (max-width:900px){.join .wrap{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){form{padding:22px}form .row{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid var(--line-soft);overflow:hidden}
+.bigword{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,11.5vw,11rem);letter-spacing:-.06em;white-space:nowrap;line-height:.9;text-align:center;padding-top:60px;background:linear-gradient(180deg,rgba(232,236,255,.14),rgba(232,236,255,0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.bigword i{font-style:normal;-webkit-text-fill-color:rgba(255,46,154,.28)}
+footer .wrap{padding-block:32px 40px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer small{color:var(--dim);font-size:.82rem;max-width:42rem}
+
+/* scroll reveal: only below-the-fold elements start hidden, so the page is complete without JS */
+[data-reveal]{transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:calc(var(--d,0)*110ms)}
+[data-reveal].pre{opacity:0;transform:translateY(46px);filter:blur(8px)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}[data-reveal].pre{opacity:1;transform:none;filter:none}.arc.pre::before{transform:none}.hero{height:auto}.hero-stage{position:relative}}
 </style>
 </head>
 <body>
-  <nav class="nav">
-    <div class="logo">PRIME TIME</div>
-    <div>
-      <a href="#lifestyle">Lifestyle</a>
-      <a href="#stories">Stories</a>
-      <a href="#job">The Job</a>
-      <a href="#apply">Apply</a>
-    </div>
-  </nav>
 
-  <!-- Scroll Zoom Hero -->
-  <div class="zoom-hero" id="zoomHero">
-    <div class="zoom-sticky">
-      <video id="zoomBg" autoplay muted loop playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.55) saturate(1.2);">
-        <source src="https://videos.pexels.com/video-files/18126746/18126746-hd_1920_1080_30fps.mp4#t=7" type="video/mp4">
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <!-- LOGO: placeholder "pt." orbit mark from the After Hours direction. Swap once the final logo is picked. -->
+    <a class="brand" href="#top" aria-label="Prime Time home"><span class="mark" aria-hidden="true"><span>pt<i>.</i></span></span><span class="word">prime<i>/</i>time</span></a>
+    <ul>
+      <li><a href="#lifestyle">Lifestyle</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#job">The Job</a></li>
+      <li><a href="#growth">Growth</a></li>
+    </ul>
+    <a class="btn btn-neon cta-top magnet" href="#apply">Apply now</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</nav>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <a href="#lifestyle">Lifestyle</a><a href="#stories">Stories</a><a href="#job">The Job</a><a href="#growth">Growth</a>
+  <a class="btn btn-neon" href="#apply" style="font-family:var(--body);font-size:1rem;letter-spacing:0;width:fit-content">Apply now →</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-stage">
+    <div class="sky" aria-hidden="true"></div>
+    <!--
+      HERO VIDEO
+      Currently a free stock clip from Pexels, streamed from their servers.
+      Best: replace with your own team footage saved in the repo, e.g. src="videos/hero.mp4".
+      If the video fails to load, the animated neon sky shows instead.
+    -->
+    <div class="hero-media" id="heroMedia" aria-hidden="true">
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto">
+        <source src="https://videos.pexels.com/video-files/18126746/18126746-hd_1920_1080_30fps.mp4" type="video/mp4">
       </video>
-      <div class="zoom-content">
-        <h1>AFTER<br>HOURS</h1>
-        <p>Serious money. Serious lifestyle. Door-to-door solar in Houston — without the ordinary grind.</p>
-        <a href="#apply" class="cta">Apply Now</a>
+    </div>
+    <div class="hero-copy" id="heroCopy">
+      <span class="eyebrow fade" style="--i:0">Prime Time · <b>Houston</b> · Selling Sunrun</span>
+      <h1 aria-label="After Hours"><span class="l"><span>after</span></span><span class="l"><span>hours.</span></span></h1>
+      <p class="lede fade" style="--i:2">Serious money. Serious lifestyle. Door-to-door solar in Houston, without the ordinary grind.</p>
+      <div class="ctas fade" style="--i:3">
+        <a class="btn btn-neon magnet" href="#apply">Apply now <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#stories">See the stories</a>
       </div>
+      <p class="live fade" style="--i:4"><i></i><span id="clock">Houston after dark</span></p>
+    </div>
+    <span class="scrollcue" aria-hidden="true"></span>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>serious money</span><i></i><span>houston</span><i></i><span>after hours</span><i></i><span>live on your terms</span><i></i>
+    <span>serious money</span><i></i><span>houston</span><i></i><span>after hours</span><i></i><span>live on your terms</span><i></i>
+  </div>
+</div>
+
+<section class="block glowbg" id="lifestyle">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">01 · <b>The lifestyle</b></span>
+      <h2>We don't sell the job. <span class="neon">We sell what it pays for.</span></h2>
+      <p>Rooftops, road trips, and nights that make the long days worth it. Here's what the money makes possible.</p>
+    </div>
+    <!--
+      LIFESTYLE PHOTOS
+      Add a photo to any tile with data-img="images/your-photo.jpg" on the <article class="tile">.
+      Without a photo, the tile shows an animated neon gradient.
+    -->
+    <div class="bento">
+      <article class="tile t-big" data-reveal data-img="">
+        <div class="bg"></div><span class="chip">Team photo</span>
+        <div class="txt"><h3>Nights out</h3><p>Rooftops, cars, and the kind of nights that make the day worth it.</p></div>
+      </article>
+      <article class="tile" data-reveal data-img="" style="--d:1">
+        <div class="bg b2"></div><span class="chip">Team photo</span>
+        <div class="txt"><h3>Freedom</h3><p>Control your schedule. Control your income.</p></div>
+      </article>
+      <article class="tile" data-reveal data-img="" style="--d:2">
+        <div class="bg b3"></div><span class="chip">Team photo</span>
+        <div class="txt"><h3>The team</h3><p>High performers who actually like each other.</p></div>
+      </article>
+      <article class="tile t-wide" data-reveal data-img="" style="--d:1">
+        <div class="bg b4"></div><span class="chip">Team photo</span>
+        <div class="txt"><h3>Live on your terms</h3><p>Your effort sets your income. Big weeks are yours to make, and so is what you do with them.</p></div>
+      </article>
     </div>
   </div>
+</section>
 
-  <div class="marquee-wrap">
-    <div class="marquee">
-      <span>PRIME TIME</span><span>HOUSTON</span><span>AFTER HOURS</span><span>SERIOUS MONEY</span>
-      <span>PRIME TIME</span><span>HOUSTON</span><span>AFTER HOURS</span><span>SERIOUS MONEY</span>
+<section class="block" id="stories">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">02 · <b>Success stories</b></span>
+      <h2>Started here. <span class="neon">Took off.</span></h2>
+      <p>Real reps, real starting points. Where they came from and where Prime Time took them.</p>
+    </div>
+    <!--
+      SUCCESS STORIES
+      Replace the placeholder text. For each number, set data-count to the real figure
+      (digits only) and it counts up when it scrolls into view.
+      Optional: data-prefix="$" and data-suffix="+" for things like $85,000+.
+      Add a headshot with data-img="images/name.jpg" on the .portrait div.
+    -->
+    <article class="feat" data-reveal>
+      <div class="portrait" data-img=""><span>Featured rep</span></div>
+      <div class="feat-body">
+        <span class="eyebrow">Featured story</span>
+        <h3 class="ph">Rep name</h3>
+        <div class="path">
+          <div><small>Before Prime Time</small><b class="ph">Previous job</b></div>
+          <span class="arrow" aria-hidden="true"></span>
+          <div><small>Now</small><b class="ph">Current title</b></div>
+        </div>
+        <p class="ph">Two or three sentences on their story: where they started, the moment it clicked, and what's different in their life now.</p>
+        <dl class="stats">
+          <div><dt>First-year earnings</dt><dd data-count="" data-prefix="$">$—</dd></div>
+          <div><dt>Homes gone solar</dt><dd data-count="">—</dd></div>
+          <div><dt>Months to promotion</dt><dd data-count="">—</dd></div>
+        </dl>
+      </div>
+    </article>
+    <div class="minis">
+      <article class="mini" data-reveal>
+        <div class="mini-top"><div class="portrait sm" data-img=""><span>Rep</span></div><div><h3 class="ph">Rep name</h3><span class="from"><span class="ph">Previous job</span> → <span class="ph">Current title</span></span></div></div>
+        <p class="ph">"One line on what changed for them."</p>
+        <div class="big"><b data-count="" data-prefix="$">$—</b><small>Stat label, like best month</small></div>
+      </article>
+      <article class="mini" data-reveal style="--d:1">
+        <div class="mini-top"><div class="portrait sm" data-img=""><span>Rep</span></div><div><h3 class="ph">Rep name</h3><span class="from"><span class="ph">Previous job</span> → <span class="ph">Current title</span></span></div></div>
+        <p class="ph">"One line on what changed for them."</p>
+        <div class="big"><b data-count="">—</b><small>Stat label, like deals closed</small></div>
+      </article>
+      <article class="mini" data-reveal style="--d:2">
+        <div class="mini-top"><div class="portrait sm" data-img=""><span>Rep</span></div><div><h3 class="ph">Rep name</h3><span class="from"><span class="ph">Previous job</span> → <span class="ph">Current title</span></span></div></div>
+        <p class="ph">"One line on what changed for them."</p>
+        <div class="big"><b data-count="">—</b><small>Stat label, like reps on their team</small></div>
+      </article>
+    </div>
+
+    <!--
+      REP INTERVIEW VIDEOS
+      For each rep, set ONE of these on the <figure>:
+        data-src="videos/rep-name.mp4"   (a video file in a videos/ folder)
+        data-youtube="VIDEO_ID"          (the ID from a YouTube link)
+        data-vimeo="VIDEO_ID"            (the number from a Vimeo link)
+      Optional: data-poster="videos/rep-name.jpg" for a cover image.
+    -->
+    <div class="head" data-reveal style="margin:110px 0 44px">
+      <span class="eyebrow">Rep interviews</span>
+      <h2 style="font-size:clamp(2.2rem,5vw,3.8rem)">Hear it from <span class="neon">the team.</span></h2>
+    </div>
+    <div class="reels">
+      <figure class="reel" data-reveal data-src="" data-poster="">
+        <div class="frame"></div>
+        <figcaption><blockquote class="ph">"Pull quote from the interview goes here."</blockquote><span class="who"><strong>Rep name</strong> · Title, time on the team</span></figcaption>
+      </figure>
+      <figure class="reel" data-reveal data-src="" data-poster="" style="--d:1">
+        <div class="frame"></div>
+        <figcaption><blockquote class="ph">"Pull quote from the interview goes here."</blockquote><span class="who"><strong>Rep name</strong> · Title, time on the team</span></figcaption>
+      </figure>
+      <figure class="reel" data-reveal data-src="" data-poster="" style="--d:2">
+        <div class="frame"></div>
+        <figcaption><blockquote class="ph">"Pull quote from the interview goes here."</blockquote><span class="who"><strong>Rep name</strong> · Title, time on the team</span></figcaption>
+      </figure>
+      <figure class="reel" data-reveal data-src="" data-poster="" style="--d:3">
+        <div class="frame"></div>
+        <figcaption><blockquote class="ph">"Pull quote from the interview goes here."</blockquote><span class="who"><strong>Rep name</strong> · Title, time on the team</span></figcaption>
+      </figure>
     </div>
   </div>
+</section>
 
-  <section id="lifestyle">
-    <h2 class="reveal">The Lifestyle</h2>
-    <p class="sub reveal">We don’t sell the job. We sell what the money makes possible.</p>
-    <div class="grid">
-      <div class="card reveal">
-        <img src="imagine_images/c012df06-07a9-4aa8-b4cc-24173c569940.jpg" alt="Rooftop night">
-        <div><h3>Nights Out</h3><p>Rooftops, cars, and the kind of nights that make the day worth it.</p></div>
-      </div>
-      <div class="card reveal">
-        <img src="imagine_images/a81b9adc-8fcd-41fa-8739-d013178eb366.jpg" alt="Lifestyle">
-        <div><h3>Freedom</h3><p>Control your schedule. Control your income. Live on your terms.</p></div>
-      </div>
-      <div class="card reveal">
-        <img src="imagine_images/c012df06-07a9-4aa8-b4cc-24173c569940.jpg" alt="Team">
-        <div><h3>The Team</h3><p>High performers who actually like each other. After-hours energy all day.</p></div>
-      </div>
+<section class="block glowbg" id="job">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">03 · <b>The job &amp; pay</b></span>
+      <h2>Straightforward work. <span class="neon">Serious upside.</span></h2>
+      <p>Door-to-door solar sales with Sunrun in Houston. Here's exactly what you sign up for.</p>
     </div>
-  </section>
-
-  <section id="stories">
-    <h2 class="reveal">Success Stories</h2>
-    <p class="sub reveal">Real numbers from the team. (Placeholders — you’ll replace with your actual stats.)</p>
-    <div class="stats">
-      <div class="stat"><div class="num" data-target="120">0</div><span>Top rep monthly</span></div>
-      <div class="stat"><div class="num" data-target="45">0</div><span>Average first 90 days</span></div>
-      <div class="stat"><div class="num" data-target="8">0</div><span>Team trips / year</span></div>
-      <div class="stat"><div class="num" data-target="200">0</div><span>Active reps</span></div>
-    </div>
-    <p style="color:var(--muted); font-size:0.9rem;">Note: Replace these with your real income and team numbers. No invented claims.</p>
-  </section>
-
-  <section id="job">
-    <h2 class="reveal">The Job & Pay</h2>
-    <p class="sub reveal">Door-to-door solar sales with Sunrun in Houston. Straightforward work, serious upside.</p>
-    <div class="grid">
-      <div class="card" style="padding:1.5rem;">
-        <h3>What You Do</h3>
+    <div class="job">
+      <article class="card" data-reveal>
+        <span class="n">01</span>
+        <h3>What you do</h3>
         <p>Knock doors, present solar, close deals. Training provided. Most of the day is outside talking to homeowners.</p>
+      </article>
+      <article class="card" data-reveal style="--d:1">
+        <span class="n">02</span>
+        <h3>How you're paid</h3>
+        <!-- PAY STRUCTURE: replace with your real comp details. -->
+        <p>Commission-based, with overrides as you grow a team.</p>
+        <p class="ph">Your exact pay breakdown goes here.</p>
+      </article>
+      <article class="card" data-reveal style="--d:2">
+        <span class="n">03</span>
+        <h3>Where it goes</h3>
+        <p>Clear steps and real ownership.</p>
+        <div class="ladder"><span>Rep</span><em>→</em><span>Team lead</span><em>→</em><span>Your own office</span></div>
+      </article>
+    </div>
+    <dl class="facts" data-reveal>
+      <div><dt>What we sell</dt><dd>Sunrun home solar</dd></div>
+      <div><dt>Where</dt><dd>Houston, TX</dd></div>
+      <div><dt>Experience needed</dt><dd class="ph">Your requirement</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block" id="growth">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">04 · <b>The growth plan</b></span>
+      <h2>Where you start. <span class="neon">Where you go.</span></h2>
+      <p class="ph">One or two sentences introducing the plan go here.</p>
+    </div>
+    <!--
+      GROWTH PLAN
+      Four phases. Edit the timeframe, title, and bullet points in each.
+      Copy or delete a <div class="phase" data-reveal> block to change the number of phases.
+    -->
+    <div class="arc" data-reveal>
+      <div class="phase" data-reveal>
+        <div class="dot">01</div><span class="when ph">Timeframe</span><h3 class="ph">Phase name</h3>
+        <ul><li class="ph">Goal or milestone</li><li class="ph">Goal or milestone</li><li class="ph">What you earn or unlock</li></ul>
       </div>
-      <div class="card" style="padding:1.5rem;">
-        <h3>Pay Structure</h3>
-        <p>Commission-based with strong overrides as you grow a team. You’ll write the exact numbers — this is the placeholder section.</p>
+      <div class="phase" data-reveal style="--d:1">
+        <div class="dot">02</div><span class="when ph">Timeframe</span><h3 class="ph">Phase name</h3>
+        <ul><li class="ph">Goal or milestone</li><li class="ph">Goal or milestone</li><li class="ph">What you earn or unlock</li></ul>
       </div>
-      <div class="card" style="padding:1.5rem;">
-        <h3>Growth Path</h3>
-        <p>Start as a rep → team lead → run your own office. Clear steps, real ownership.</p>
+      <div class="phase" data-reveal style="--d:2">
+        <div class="dot">03</div><span class="when ph">Timeframe</span><h3 class="ph">Phase name</h3>
+        <ul><li class="ph">Goal or milestone</li><li class="ph">Goal or milestone</li><li class="ph">What you earn or unlock</li></ul>
+      </div>
+      <div class="phase" data-reveal style="--d:3">
+        <div class="dot">04</div><span class="when ph">Timeframe</span><h3 class="ph">Phase name</h3>
+        <ul><li class="ph">Goal or milestone</li><li class="ph">Goal or milestone</li><li class="ph">What you earn or unlock</li></ul>
       </div>
     </div>
-  </section>
+    <div class="plan-note" data-reveal>
+      <p>Want the full breakdown? Talk to a leader and we'll walk you through every step.</p>
+      <a class="btn btn-ghost" href="#apply">Talk to a leader</a>
+    </div>
+  </div>
+</section>
 
-  <section id="growth">
-    <h2 class="reveal">Growth Plan</h2>
-    <p class="sub reveal">You’ll supply the exact plan. Here’s the structure ready for your copy.</p>
-    <ol style="max-width:600px; color:var(--muted); line-height:1.8;">
-      <li>Week 1–2: Training & first doors</li>
-      <li>Month 1: Consistent closes</li>
-      <li>Month 2–3: Building your team</li>
-      <li>Beyond: Leadership & residual</li>
-    </ol>
-  </section>
-
-  <section id="apply">
-    <h2 class="reveal">Apply</h2>
-    <p class="sub reveal">Ready for after hours? Drop your info.</p>
-    <form onsubmit="event.preventDefault(); alert('Application received (demo). Connect a real form later.');">
-      <input type="text" placeholder="Full name" required>
-      <input type="email" placeholder="Email" required>
-      <input type="tel" placeholder="Phone" required>
-      <select>
-        <option>How soon can you start?</option>
-        <option>Immediately</option>
-        <option>Within 2 weeks</option>
-        <option>This month</option>
-      </select>
-      <textarea rows="4" placeholder="Why Prime Time?"></textarea>
-      <button type="submit">Submit Application</button>
+<section class="block join glowbg" id="apply">
+  <div class="wrap">
+    <div class="copy" data-reveal>
+      <span class="eyebrow">05 · <b>Apply</b></span>
+      <h2>Ready for <span class="neon">after hours?</span></h2>
+      <p>Drop your info. A Prime Time leader will reach out to set up a quick call.</p>
+      <ul class="checks">
+        <li>Training provided</li>
+        <li>A clear path into leadership</li>
+        <li>A team that wants you to win</li>
+      </ul>
+    </div>
+    <form id="applyForm" novalidate data-reveal>
+      <div class="row">
+        <label for="f-name">Full name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-start">How soon can you start?
+        <select id="f-start" name="start">
+          <option>Immediately</option>
+          <option>Within 2 weeks</option>
+          <option>This month</option>
+        </select>
+      </label>
+      <label for="f-why">Why Prime Time?<textarea id="f-why" name="why" placeholder="What are you looking for in your next move?"></textarea></label>
+      <button class="btn btn-neon" type="submit">Submit application <span aria-hidden="true">→</span></button>
+      <p class="form-msg" id="form-msg" role="status"></p>
     </form>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    Prime Time · Houston, TX · Selling Sunrun<br>
-    After Hours
-  </footer>
+<footer>
+  <div class="bigword" aria-hidden="true">prime<i>/</i>time</div>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top"><span class="mark" aria-hidden="true"><span>pt<i>.</i></span></span><span class="word">prime<i>/</i>time</span></a>
+    <small>Prime Time · Houston, TX · An independent sales team selling Sunrun solar. Sunrun is a trademark of Sunrun Inc. © <span id="yr">2026</span> Prime Time.</small>
+  </div>
+</footer>
 
 <script>
-  const bg = document.getElementById('zoomBg');
-  bg.addEventListener('loadedmetadata', () => { if (bg.currentTime < 7) bg.currentTime = 7; });
+/* Where applications go. Paste a Formspree / Google Apps Script / Zapier URL here. */
+const FORM_ENDPOINT = "";
 
-  // Count-up stats
-  const nums = document.querySelectorAll('.num');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = +el.dataset.target;
-        let current = 0;
-        const step = target / 40;
-        const timer = setInterval(() => {
-          current += step;
-          if (current >= target) {
-            el.textContent = target + (el.dataset.target > 10 ? 'k' : '');
-            clearInterval(timer);
-          } else {
-            el.textContent = Math.floor(current) + (el.dataset.target > 10 ? 'k' : '');
-          }
-        }, 30);
-        observer.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
-  nums.forEach(n => observer.observe(n));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Simple reveal on scroll
-  const reveals = document.querySelectorAll('.reveal');
-  const revObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+/* Live Houston clock in the hero */
+(function(){
+  const el=document.getElementById('clock');
+  const tick=()=>{ el.textContent = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'}) + ' in Houston · prime time'; };
+  tick(); setInterval(tick,30000);
+})();
+
+/* Hero video: fall back to the neon sky if it can't play */
+const vid=document.getElementById('heroVideo');
+vid.addEventListener('error',()=>vid.remove(),true);
+if(calm) vid.pause();
+
+/* Mobile menu */
+const burger=document.getElementById('burger'), sheet=document.getElementById('sheet');
+function setMenu(open){ sheet.classList.toggle('open',open); burger.setAttribute('aria-expanded',open); sheet.setAttribute('aria-hidden',!open); document.body.style.overflow=open?'hidden':''; }
+burger.addEventListener('click',()=>setMenu(!sheet.classList.contains('open')));
+sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+/* Video slots */
+document.querySelectorAll('.reel').forEach((fig,i)=>{
+  const frame=fig.querySelector('.frame'), n=String(i+1).padStart(2,'0');
+  const {src,youtube:yt,vimeo:vm,poster}=fig.dataset;
+  if(src){ const v=document.createElement('video'); v.src=src; v.controls=true; v.playsInline=true; v.preload='metadata'; if(poster) v.poster=poster; frame.appendChild(v); }
+  else if(yt||vm){ const f=document.createElement('iframe');
+    f.src= yt ? 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(yt)+'?rel=0&playsinline=1' : 'https://player.vimeo.com/video/'+encodeURIComponent(vm);
+    f.allow='autoplay; fullscreen; picture-in-picture'; f.allowFullscreen=true; f.loading='lazy'; f.title='Rep interview'; frame.appendChild(f); }
+  else frame.innerHTML='<span class="tag">Interview '+n+'</span><div class="slot"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span><small>Video coming soon</small></div>';
+});
+
+/* Photos */
+document.querySelectorAll('.tile[data-img]').forEach(t=>{ if(t.dataset.img){ t.classList.add('has-img'); t.querySelector('.bg').style.backgroundImage='url("'+t.dataset.img+'")'; }});
+document.querySelectorAll('.portrait[data-img]').forEach(p=>{ if(p.dataset.img){ p.classList.add('has-img'); p.style.backgroundImage='url("'+p.dataset.img+'")'; }});
+
+/* Count-up numbers (only when a real figure is filled in) */
+function countUp(el){
+  const end=parseFloat(el.dataset.count); if(isNaN(end)) return;
+  const pre=el.dataset.prefix||'', suf=el.dataset.suffix||'', t0=performance.now(), dur=1600;
+  const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
+    el.textContent=pre+Math.round(end*e).toLocaleString()+suf; if(k<1) requestAnimationFrame(step); };
+  if(calm) el.textContent=pre+end.toLocaleString()+suf; else requestAnimationFrame(step);
+}
+
+/* Reveal on scroll */
+const io='IntersectionObserver' in window ? new IntersectionObserver(es=>{
+  es.forEach(en=>{ if(!en.isIntersecting) return; en.target.classList.remove('pre');
+    en.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(en.target); });
+},{rootMargin:'0px 0px -8% 0px',threshold:.12}) : null;
+document.querySelectorAll('[data-reveal]').forEach(el=>{
+  if(io && !calm && el.getBoundingClientRect().top > innerHeight*0.92) el.classList.add('pre');
+  if(io) io.observe(el); else el.querySelectorAll('[data-count]').forEach(countUp);
+});
+
+/* Scroll: nav background, progress bar, hero zoom */
+const nav=document.getElementById('nav'), prog=document.getElementById('prog'),
+      media=document.getElementById('heroMedia'), copy=document.getElementById('heroCopy'), hero=document.querySelector('.hero');
+let ticking=false;
+function onScroll(){
+  const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform='scaleX('+(max>0?y/max:0)+')';
+  nav.classList.toggle('solid', y>40);
+  if(!calm){
+    const span=hero.offsetHeight-innerHeight, k=Math.min(1,Math.max(0,y/span));
+    media.style.transform='scale('+(1+k*0.35)+')';
+    copy.style.transform='translateY('+(-k*60)+'px) scale('+(1-k*0.12)+')';
+    copy.style.opacity=String(1-k*1.15);
+  }
+  ticking=false;
+}
+addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} },{passive:true});
+addEventListener('resize',onScroll); onScroll();
+
+/* Desktop-only flourishes: magnetic buttons, tilt on video cards */
+if(!calm && matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.magnet').forEach(b=>{
+    b.addEventListener('pointermove',e=>{ const r=b.getBoundingClientRect();
+      b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'; });
+    b.addEventListener('pointerleave',()=>{ b.style.transform=''; });
   });
-  reveals.forEach(r => revObs.observe(r));
+  document.querySelectorAll('.reel .frame').forEach(f=>{
+    f.addEventListener('pointermove',e=>{ const r=f.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      f.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)'; });
+    f.addEventListener('pointerleave',()=>{ f.style.transform=''; });
+  });
+}
+
+/* Application form */
+document.getElementById('applyForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const form=e.target, msg=document.getElementById('form-msg');
+  const name=form.name.value.trim(), phone=form.phone.value.trim(), email=form.email.value.trim();
+  if(!name||!phone||!/^\S+@\S+\.\S+$/.test(email)){ msg.textContent='Add your name, phone, and a valid email so we can reach you.'; return; }
+  if(!FORM_ENDPOINT){ msg.textContent='Applications aren’t connected yet. Reach out to a Prime Time leader directly for now.'; return; }
+  msg.textContent='Sending…';
+  try{
+    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+    if(!r.ok) throw 0;
+    form.reset(); msg.textContent='Thanks, '+name.split(' ')[0]+'. A leader will reach out soon.';
+  }catch(_){ msg.textContent='That didn’t go through. Check your connection and try again.'; }
+});
 </script>
 </body>
 </html>
