@@ -6,6 +6,8 @@
 <title>Prime Time | After Hours</title>
 <meta name="description" content="Prime Time is a Houston solar sales team selling Sunrun. Serious money, serious lifestyle. See the stories, the job, the growth plan, and apply.">
 <meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -50,12 +52,10 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.98;letter-spaci
 .neon{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ph{color:var(--dim);font-style:italic}
 
-/* ---------- logo (placeholder until the final mark is picked) ---------- */
-.mark{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center}
-.mark::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--blue),var(--violet),var(--pink),var(--blue));-webkit-mask:radial-gradient(circle,transparent 17px,#000 18px);mask:radial-gradient(circle,transparent 17px,#000 18px);animation:spin 9s linear infinite}
-.mark span{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.06em;line-height:1;margin-top:-3px}
-.mark i,.word i{font-style:normal;color:var(--pink)}
-.word{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.03em}
+/* ---------- logo: Old English P (clean mark at small sizes, cracked P for the hero) ---------- */
+.mark{height:34px;width:auto;flex:none;display:block}
+.word{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+.hero-p{width:clamp(64px,min(9vw,11vh),124px);height:auto;filter:drop-shadow(0 0 30px rgba(139,61,255,.35));animation:fadeUp 1.2s var(--ease) both .1s}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- nav ---------- */
@@ -96,8 +96,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.98;letter-spaci
 .hero-stage::after{content:"";position:absolute;inset:0;z-index:-2;background:
   linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.1) 35%,rgba(0,0,0,.25) 65%,var(--midnight) 100%),
   repeating-linear-gradient(180deg,transparent 0 3px,rgba(0,0,0,.18) 3px 4px)}
-.hero-copy{text-align:center;padding:0 var(--gr) 0 var(--gl);display:grid;justify-items:center;gap:26px;will-change:transform,opacity}
-.hero h1{font-size:clamp(3.4rem,18.5vw,11.5rem);line-height:.84;letter-spacing:-.055em}
+.hero-copy{text-align:center;padding:0 var(--gr) 0 var(--gl);display:grid;justify-items:center;gap:clamp(14px,2.6vh,24px);margin-top:72px;will-change:transform,opacity}
+.hero h1{font-size:clamp(3.4rem,min(18.5vw,19vh),11.5rem);line-height:.84;letter-spacing:-.055em}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
 .hero h1 .l>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .hero h1 .l:nth-child(2)>span{animation-delay:.12s}
@@ -109,6 +109,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.98;letter-spaci
 .live i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:pulse 2.4s ease-in-out infinite}
 .scrollcue{position:absolute;bottom:28px;left:50%;translate:-50% 0;width:24px;height:38px;border:1.5px solid var(--mute);border-radius:14px;opacity:.7}
 .scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--ink);translate:-50% 0;animation:cue 1.8s ease-in-out infinite}
+@media (max-height:960px){.scrollcue{display:none}}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
@@ -282,8 +283,8 @@ footer small{color:var(--dim);font-size:.82rem;max-width:42rem}
 
 <nav class="nav" id="nav" aria-label="Main">
   <div class="wrap">
-    <!-- LOGO: placeholder "pt." orbit mark from the After Hours direction. Swap once the final logo is picked. -->
-    <a class="brand" href="#top" aria-label="Prime Time home"><span class="mark" aria-hidden="true"><span>pt<i>.</i></span></span><span class="word">prime<i>/</i>time</span></a>
+    <!-- LOGO: Old English P. Clean SVG mark here (the cracked texture turns to noise under ~48px). -->
+    <a class="brand" href="#top" aria-label="Prime Time home"><img class="mark" src="assets/logo-mark.svg" alt=""><span class="word">Prime Time</span></a>
     <ul>
       <li><a href="#lifestyle">Lifestyle</a></li>
       <li><a href="#stories">Stories</a></li>
@@ -315,6 +316,7 @@ footer small{color:var(--dim);font-size:.82rem;max-width:42rem}
       </video>
     </div>
     <div class="hero-copy" id="heroCopy">
+      <img class="hero-p" src="assets/logo-p-cracked.png" alt="Prime Time" width="412" height="543">
       <span class="eyebrow fade" style="--i:0">Prime Time · <b>Houston</b> · Selling Sunrun</span>
       <h1 aria-label="After Hours"><span class="l"><span>after</span></span><span class="l"><span>hours.</span></span></h1>
       <p class="lede fade" style="--i:2">Serious money. Serious lifestyle. Door-to-door solar in Houston, without the ordinary grind.</p>
@@ -556,9 +558,9 @@ footer small{color:var(--dim);font-size:.82rem;max-width:42rem}
 </section>
 
 <footer>
-  <div class="bigword" aria-hidden="true">prime<i>/</i>time</div>
+  <div class="bigword" aria-hidden="true">prime time</div>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Back to top"><span class="mark" aria-hidden="true"><span>pt<i>.</i></span></span><span class="word">prime<i>/</i>time</span></a>
+    <a class="brand" href="#top" aria-label="Back to top"><img class="mark" src="assets/logo-mark.svg" alt=""><span class="word">Prime Time</span></a>
     <small>Prime Time · Houston, TX · An independent sales team selling Sunrun solar. Sunrun is a trademark of Sunrun Inc. © <span id="yr">2026</span> Prime Time.</small>
   </div>
 </footer>
