@@ -277,6 +277,78 @@ footer small{color:var(--dim);font-size:.82rem;max-width:42rem}
 [data-reveal]{transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:calc(var(--d,0)*110ms)}
 [data-reveal].pre{opacity:0;transform:translateY(46px);filter:blur(8px)}
 
+/* ---------- plan / opportunity / job / growth / week / trips / calculator ---------- */
+.steps,.why,.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{position:relative;padding:34px 30px 32px;border-top:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.step .n{font-family:var(--display);font-weight:900;font-stretch:66%;font-size:clamp(4rem,8vw,6.5rem);line-height:.8;background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:clamp(2rem,3.4vw,2.8rem)}
+.step p{color:var(--mute)}
+.pull{margin-top:64px;font-family:var(--display);font-weight:900;font-stretch:66%;text-transform:uppercase;font-size:clamp(1.8rem,3.6vw,3rem);line-height:1;max-width:30ch}
+.earn{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:20px;padding:34px;border:1px solid var(--line-soft);border-radius:24px;background:var(--deep)}
+.earn-col{display:grid;gap:4px;min-width:0}
+.earn-col small,.split small{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.earn-col b,.split b{font-family:var(--display);font-weight:900;font-stretch:66%;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1;text-transform:uppercase}
+.earn-col span,.split span{color:var(--mute);font-size:.9rem}
+.earn-bar{height:2px;background:var(--line);position:relative;overflow:hidden}
+.earn-bar i{position:absolute;inset:0;background:var(--neon);transform-origin:0 50%;animation:grow 2.4s var(--ease) infinite alternate}
+@keyframes grow{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+.fine{margin-top:14px;color:var(--dim);font-size:.82rem}
+.roles{margin-top:40px}
+.role{padding:30px;border-radius:24px;border:1px solid var(--line-soft);background:linear-gradient(180deg,var(--deep),transparent);display:grid;gap:12px;align-content:start;min-width:0}
+.role .n{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.role h3{font-size:2rem}.role p{color:var(--mute)}
+.deal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.deal i{height:10px;border-radius:999px;border:1px solid var(--line)}
+.deal i.on{background:var(--neon);border-color:transparent}
+.split{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding:30px 34px;border:1px dashed var(--line);border-radius:24px}
+.split div{display:grid;gap:4px}
+.split em{font-style:normal;color:var(--pink);font-size:1.6rem}
+.ladder{border:1px solid var(--line-soft);border-radius:28px;background:var(--deep);overflow:hidden}
+.ladder-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.ladder-tabs button{all:unset;cursor:pointer;display:grid;gap:4px;padding:22px 20px;border-right:1px solid var(--line);position:relative;transition:background .2s;min-height:44px}
+.ladder-tabs button:last-child{border-right:0}
+.ladder-tabs button span{font-family:var(--mono);font-size:.72rem;color:var(--mute)}
+.ladder-tabs button b{font-family:var(--display);font-weight:900;font-stretch:66%;text-transform:uppercase;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1}
+.ladder-tabs button small{font-family:var(--mono);font-size:.78rem}
+.ladder-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--neon);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.ladder-tabs button[aria-selected=true]{background:var(--haze)}
+.ladder-tabs button[aria-selected=true]::after{transform:scaleX(1)}
+.ladder-tabs button:hover{background:var(--haze)}
+.ladder-tabs button:focus-visible{outline:2px solid var(--pink);outline-offset:-4px}
+.ladder-panel{padding:clamp(26px,4vw,48px);display:grid;gap:16px;animation:fadeUp .6s var(--ease) both}
+.ladder-panel[hidden]{display:none}
+.ladder-panel h3{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.ladder-panel p{color:var(--mute);max-width:44rem;font-size:1.08rem}
+.ladder-panel ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ladder-panel li{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.plan-note{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;border:1px dashed var(--line);border-radius:20px;padding:22px 26px}
+.plan-note p{color:var(--mute);max-width:46rem}.plan-note b{color:var(--ink)}
+.day{border-top:1px solid var(--line)}
+.slot-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,2fr);gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.slot-row time{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.slot-row b{font-family:var(--display);font-weight:900;font-stretch:66%;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1}
+.slot-row:last-child b{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slot-row span{color:var(--mute)}
+.seasons{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.trips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.trip{min-height:360px}
+.trip small{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}
+.calc-in{background:var(--deep);border:1px solid var(--line-soft);border-radius:26px;padding:30px;display:grid;gap:16px}
+.calc-in::before{display:none}
+.calc-out{border-radius:26px;padding:clamp(26px,4vw,44px);background:radial-gradient(120% 90% at 100% 0%,rgba(139,61,255,.28),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(45,107,255,.22),transparent 60%),var(--deep);border:1px solid var(--line-soft);display:grid;gap:22px;align-content:center}
+.calc-out small{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.big-num{display:grid;gap:6px}
+.big-num b{font-family:var(--display);font-weight:900;font-stretch:66%;font-size:clamp(3.4rem,8vw,6.4rem);line-height:.9;background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.out-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:20px}
+.out-row div{display:grid;gap:4px}
+.out-row b{font-family:var(--display);font-weight:900;font-stretch:66%;font-size:clamp(2rem,4vw,3rem);line-height:1;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.steps,.why,.roles,.seasons{grid-template-columns:1fr}.trips{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}
+  .earn{grid-template-columns:1fr;gap:14px}.earn-bar{height:28px;width:2px;margin-left:10px}
+  .ladder-tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(130px,1fr);overflow-x:auto;scroll-snap-type:x mandatory}.ladder-tabs button{scroll-snap-align:start}
+  .ladder-panel ul{grid-template-columns:1fr}.slot-row{grid-template-columns:1fr;gap:6px}}
+@media (max-width:520px){.trips{grid-template-columns:1fr}.trip{min-height:260px}}
+
 /* ---------- type system: Archivo condensed caps + DM Mono labels ---------- */
 h1,h2,h3,.word,.sheet a,.track span,.bigword,.stats dd,.mini .big b,.card .n,.facts dd,.dot,.path b{font-family:var(--display);font-weight:900;font-stretch:66%;text-transform:uppercase;letter-spacing:-.01em}
 .head h2,.join h2,.hero h1{line-height:.86}
@@ -298,10 +370,11 @@ h3{line-height:.95}
     <!-- LOGO: Old English P. Clean SVG mark here (the cracked texture turns to noise under ~48px). -->
     <a class="brand" href="#top" aria-label="Prime Time home"><img class="mark" src="assets/logo-mark.svg" alt=""><span class="word">Prime Time</span></a>
     <ul>
-      <li><a href="#lifestyle">Lifestyle</a></li>
-      <li><a href="#stories">Stories</a></li>
+      <li><a href="#plan">The Plan</a></li>
       <li><a href="#job">The Job</a></li>
       <li><a href="#growth">Growth</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#freedom">Freedom Math</a></li>
     </ul>
     <a class="btn btn-neon cta-top magnet" href="#apply">Apply now</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -309,8 +382,8 @@ h3{line-height:.95}
   <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </nav>
 <div class="sheet" id="sheet" aria-hidden="true">
-  <a href="#lifestyle">Lifestyle</a><a href="#stories">Stories</a><a href="#job">The Job</a><a href="#growth">Growth</a>
-  <a class="btn btn-neon" href="#apply" style="font-family:var(--body);font-size:1rem;letter-spacing:0;width:fit-content">Apply now →</a>
+  <a href="#plan">The Plan</a><a href="#job">The Job</a><a href="#growth">Growth</a><a href="#stories">Stories</a><a href="#freedom">Freedom Math</a>
+  <a class="btn btn-neon" href="#apply" style="font-size:1rem;width:fit-content">Apply now →</a>
 </div>
 
 <header class="hero" id="top">
@@ -330,13 +403,13 @@ h3{line-height:.95}
     <div class="hero-copy" id="heroCopy">
       <img class="hero-p" src="assets/logo-p-cracked.png" alt="Prime Time" width="412" height="542">
       <span class="eyebrow fade" style="--i:0">Prime Time · <b>Houston</b> · Selling Sunrun</span>
-      <h1 aria-label="After Hours"><span class="l"><span>after</span></span><span class="l"><span>hours.</span></span></h1>
-      <p class="lede fade" style="--i:2">Serious money. Serious lifestyle. Door-to-door solar in Houston, without the ordinary grind.</p>
+      <h1 aria-label="Own your time."><span class="l"><span>Own your</span></span><span class="l"><span>time.</span></span></h1>
+      <p class="lede fade" style="--i:2">Generate serious income. Put it to work. Buy back your time. That's the whole plan, and we'll show you every step of it.</p>
       <div class="ctas fade" style="--i:3">
         <a class="btn btn-neon magnet" href="#apply">Apply now <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#stories">See the stories</a>
+        <a class="btn btn-ghost" href="#plan">See the plan</a>
       </div>
-      <p class="live fade" style="--i:4"><i></i><span id="clock">Houston after dark</span></p>
+      <p class="live fade" style="--i:4"><i></i><span id="clock">Houston · prime time</span></p>
     </div>
     <span class="scrollcue" aria-hidden="true"></span>
   </div>
@@ -344,17 +417,47 @@ h3{line-height:.95}
 
 <div class="marquee" aria-hidden="true">
   <div class="track">
-    <span>serious money</span><i></i><span>houston</span><i></i><span>after hours</span><i></i><span>live on your terms</span><i></i>
-    <span>serious money</span><i></i><span>houston</span><i></i><span>after hours</span><i></i><span>live on your terms</span><i></i>
+    <span>Generate income</span><i></i><span>Invest it</span><i></i><span>Create freedom</span><i></i><span>Own your time</span><i></i>
+    <span>Generate income</span><i></i><span>Invest it</span><i></i><span>Create freedom</span><i></i><span>Own your time</span><i></i>
   </div>
 </div>
 
-<section class="block glowbg" id="lifestyle">
+<!-- ============ 01 THE PLAN ============ -->
+<section class="block glowbg" id="plan">
   <div class="wrap">
     <div class="head" data-reveal>
-      <span class="eyebrow">01 · <b>The lifestyle</b></span>
-      <h2>We don't sell the job. <span class="neon">We sell what it pays for.</span></h2>
-      <p>Rooftops, road trips, and nights that make the long days worth it. Here's what the money makes possible.</p>
+      <span class="eyebrow">01 · <b>The plan</b></span>
+      <h2>Three steps. <span class="neon">One direction.</span></h2>
+      <p>Most jobs pay you for your time. We teach you to make money fast, keep it, and turn it into things that pay you, so one day your time is yours again.</p>
+    </div>
+    <div class="steps">
+      <article class="step" data-reveal>
+        <span class="n">01</span>
+        <h3>Generate income</h3>
+        <p>Learn the highest-upside skill there is: sales. Every home that goes solar pays you, and the better you get, the more each week is worth.</p>
+      </article>
+      <article class="step" data-reveal style="--d:1">
+        <span class="n">02</span>
+        <h3>Invest it</h3>
+        <p>Big checks don't make anyone free. What you keep does. We talk money habits, saving and investing as a team, the same way we talk sales.</p>
+      </article>
+      <article class="step" data-reveal style="--d:2">
+        <span class="n">03</span>
+        <h3>Create freedom</h3>
+        <p>Rentals, portfolios, businesses: assets that earn while you sleep. When they cover your life, work becomes a choice. That's prime time.</p>
+      </article>
+    </div>
+    <p class="pull" data-reveal>You get paid in proportion to the problem you solve. <span class="neon">Power is one of the biggest problems in America.</span></p>
+  </div>
+</section>
+
+<!-- ============ 02 THE LIFE ============ -->
+<section class="block" id="lifestyle">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">02 · <b>Beyond the doors</b></span>
+      <h2>We don't sell the job. <span class="neon">We sell what it buys.</span></h2>
+      <p>The doors are the day shift. This is what the money is for.</p>
     </div>
     <!--
       LIFESTYLE PHOTOS
@@ -364,30 +467,193 @@ h3{line-height:.95}
     <div class="bento">
       <article class="tile t-big" data-reveal data-img="">
         <div class="bg"></div><span class="chip">Team photo</span>
-        <div class="txt"><h3>Nights out</h3><p>Rooftops, cars, and the kind of nights that make the day worth it.</p></div>
+        <div class="txt"><h3>Your first property</h3><p>Reps here talk about rentals the way other 22-year-olds talk about cars.</p></div>
       </article>
       <article class="tile" data-reveal data-img="" style="--d:1">
-        <div class="bg b2"></div><span class="chip">Team photo</span>
-        <div class="txt"><h3>Freedom</h3><p>Control your schedule. Control your income.</p></div>
+        <div class="bg b2"></div><span class="chip">Trip photo</span>
+        <div class="txt"><h3>Trips you earn</h3><p>Hit the number, get on the plane.</p></div>
       </article>
       <article class="tile" data-reveal data-img="" style="--d:2">
         <div class="bg b3"></div><span class="chip">Team photo</span>
-        <div class="txt"><h3>The team</h3><p>High performers who actually like each other.</p></div>
+        <div class="txt"><h3>Your people</h3><p>A room full of people chasing the same thing.</p></div>
       </article>
       <article class="tile t-wide" data-reveal data-img="" style="--d:1">
         <div class="bg b4"></div><span class="chip">Team photo</span>
-        <div class="txt"><h3>Live on your terms</h3><p>Your effort sets your income. Big weeks are yours to make, and so is what you do with them.</p></div>
+        <div class="txt"><h3>Your schedule</h3><p>Hit your number and the time off is yours. Nobody tracks your PTO when you're ahead.</p></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="block" id="stories">
+<!-- ============ 03 THE OPPORTUNITY ============ -->
+<section class="block glowbg" id="why">
   <div class="wrap">
     <div class="head" data-reveal>
-      <span class="eyebrow">02 · <b>Success stories</b></span>
-      <h2>Started here. <span class="neon">Took off.</span></h2>
-      <p>Real reps, real starting points. Where they came from and where Prime Time took them.</p>
+      <span class="eyebrow">03 · <b>The opportunity</b></span>
+      <h2>Right product. Right company. <span class="neon">Right city.</span></h2>
+      <p>Solar plus a home battery lets a family make their own power, store it, and stop depending on the grid. That shift is happening one home at a time, and someone has to knock on the door.</p>
+    </div>
+    <div class="why">
+      <article class="card" data-reveal>
+        <span class="n">Sunrun</span>
+        <h3>The biggest name in home solar</h3>
+        <p>Sunrun is the largest residential solar company in the country and trades on Nasdaq as RUN. You're selling a brand homeowners can look up.</p>
+      </article>
+      <article class="card" data-reveal style="--d:1">
+        <span class="n">Solar + battery</span>
+        <h3>A product people want</h3>
+        <p>Lower, more predictable bills and backup power when the grid goes down. It's an easy thing to be proud of at the door.</p>
+      </article>
+      <article class="card" data-reveal style="--d:2">
+        <span class="n">Houston</span>
+        <h3>A market built for it</h3>
+        <p>Rising bills, a strained grid and storm season. Houston homeowners already know why they need this. Your job is to show them how.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 THE JOB ============ -->
+<section class="block" id="job">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">04 · <b>The job &amp; pay</b></span>
+      <h2>Earn while you learn. <span class="neon">Build a six-figure skill.</span></h2>
+      <p>You don't need experience. You need to show up, knock, and get coached. Here's how the work splits, and how your pay grows as you take on more of each deal.</p>
+    </div>
+
+    <!-- EARNINGS PATH: replace the [FIGURE] values with Prime Time's real averages. -->
+    <div class="earn" data-reveal>
+      <div class="earn-col"><small>Day one</small><b>$0</b><span>You start learning the system.</span></div>
+      <div class="earn-bar" aria-hidden="true"><i></i></div>
+      <div class="earn-col"><small>Year one · average</small><b class="ph">[FIGURE]</b><span>Setting and learning the close.</span></div>
+      <div class="earn-bar" aria-hidden="true"><i></i></div>
+      <div class="earn-col"><small>Year two · average</small><b class="ph">[FIGURE]</b><span>Closing your own deals.</span></div>
+    </div>
+    <p class="fine" data-reveal>Earnings vary with individual effort and results and are not guaranteed.</p>
+
+    <div class="roles">
+      <article class="role" data-reveal>
+        <span class="n">Setter</span>
+        <h3>You open the door</h3>
+        <p>You knock, start the conversation and set the appointment. A closer runs the sit-down and you both get paid.</p>
+        <div class="deal" aria-label="You handle the first half of the deal"><i class="on"></i><i></i></div>
+      </article>
+      <article class="role" data-reveal style="--d:1">
+        <span class="n">Full cycle</span>
+        <h3>You own the deal</h3>
+        <p>Door to signature. You set it, you close it, you keep the whole thing.</p>
+        <div class="deal" aria-label="You handle the whole deal"><i class="on"></i><i class="on"></i></div>
+      </article>
+      <article class="role" data-reveal style="--d:2">
+        <span class="n">Closer</span>
+        <h3>You take the close</h3>
+        <p>Setters bring you the appointments. You run the presentation and close.</p>
+        <div class="deal" aria-label="You handle the second half of the deal"><i></i><i class="on"></i></div>
+      </article>
+    </div>
+
+    <!-- PAY SPLIT: confirm the splits and when each unlocks. -->
+    <div class="split" data-reveal>
+      <div><small>Start</small><b class="ph">[SPLIT]</b><span>Setter / closer</span></div>
+      <em aria-hidden="true">→</em>
+      <div><small class="ph">After [MILESTONE]</small><b class="ph">[SPLIT]</b><span>Even split</span></div>
+      <em aria-hidden="true">→</em>
+      <div><small>Self-gen</small><b>100%</b><span>The whole deal is yours</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 GROWTH PLAN ============ -->
+<section class="block glowbg" id="growth">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">05 · <b>The growth plan</b></span>
+      <h2>Five steps. <span class="neon">Rep to leader.</span></h2>
+      <p>Every level has a number to hit and a clear reason you move up. Tap a step to see what it takes.</p>
+    </div>
+    <!--
+      GROWTH PLAN
+      Each step: a button in .ladder-tabs and a matching panel. Replace the bracketed
+      values with Prime Time's real income ranges, targets and level-up criteria.
+    -->
+    <div class="ladder" data-reveal>
+      <div class="ladder-tabs" role="tablist" aria-label="Growth plan steps">
+        <button role="tab" aria-selected="true" aria-controls="lv1" id="t1"><span>01</span><b>Rookie</b><small class="ph">[INCOME]</small></button>
+        <button role="tab" aria-selected="false" aria-controls="lv2" id="t2" tabindex="-1"><span>02</span><b>Specialist</b><small class="ph">[INCOME]</small></button>
+        <button role="tab" aria-selected="false" aria-controls="lv3" id="t3" tabindex="-1"><span>03</span><b>Captain</b><small class="ph">[INCOME]</small></button>
+        <button role="tab" aria-selected="false" aria-controls="lv4" id="t4" tabindex="-1"><span>04</span><b>Closer</b><small class="ph">[INCOME]</small></button>
+        <button role="tab" aria-selected="false" aria-controls="lv5" id="t5" tabindex="-1"><span>05</span><b>Leader</b><small class="ph">[INCOME]</small></button>
+      </div>
+      <div class="ladder-panel" role="tabpanel" id="lv1" aria-labelledby="t1">
+        <h3>Rookie · <span class="ph">first [X] days</span></h3>
+        <p>Learn the system and prove you can do it. Training, shadowing top reps, and your first appointments.</p>
+        <ul><li class="ph">Target to move up</li><li class="ph">Daily standard (doors, pitches)</li><li class="ph">What you earn or unlock</li></ul>
+      </div>
+      <div class="ladder-panel" role="tabpanel" id="lv2" aria-labelledby="t2" hidden>
+        <h3>Specialist</h3>
+        <p>Consistent production. You've got a pitch that works and a week that repeats.</p>
+        <ul><li class="ph">Target to move up</li><li class="ph">Weekly standard</li><li class="ph">What you earn or unlock</li></ul>
+      </div>
+      <div class="ladder-panel" role="tabpanel" id="lv3" aria-labelledby="t3" hidden>
+        <h3>Captain</h3>
+        <p>Lead from the front. You produce, and you bring newer reps up with you.</p>
+        <ul><li class="ph">Target to move up</li><li class="ph">Team size</li><li class="ph">When the even split unlocks</li></ul>
+      </div>
+      <div class="ladder-panel" role="tabpanel" id="lv4" aria-labelledby="t4" hidden>
+        <h3>Closer</h3>
+        <p>Run the full sale and take appointments from the setters you've built.</p>
+        <ul><li class="ph">Recruits required</li><li class="ph">Monthly standard</li><li class="ph">What you earn or unlock</li></ul>
+      </div>
+      <div class="ladder-panel" role="tabpanel" id="lv5" aria-labelledby="t5" hidden>
+        <h3>Leader</h3>
+        <p>Build leaders who build leaders. Systems that produce without you in the room. This is where freedom gets real.</p>
+        <ul><li class="ph">Downline standard</li><li class="ph">Leaders developed</li><li class="ph">What you earn or unlock</li></ul>
+      </div>
+    </div>
+    <div class="plan-note" data-reveal>
+      <p><b>Fast track:</b> bring people with you. Recruits who close their first deal move you up faster. <span class="ph">[How many points each recruit is worth]</span></p>
+      <a class="btn btn-ghost" href="#apply">Talk to a leader</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 THE WEEK ============ -->
+<section class="block" id="week">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">06 · <b>The rhythm</b></span>
+      <h2>Consistency is <span class="neon">the whole secret.</span></h2>
+      <p>A real schedule, the same every week. Here's what a day looks like. <span class="ph">Confirm times and season dates.</span></p>
+    </div>
+    <div class="day" data-reveal>
+      <div class="slot-row"><time>Morning</time><b>Gym</b><span>Start sharp. Most of the team trains together.</span></div>
+      <div class="slot-row"><time>Late morning</time><b>Team meeting</b><span>Numbers, role-play, coaching. Every day you get better.</span></div>
+      <div class="slot-row"><time>Afternoon → dark</time><b>On the doors</b><span>Where the money is made.</span></div>
+      <div class="slot-row"><time>Night</time><b>Yours</b><span>After hours. That's the point.</span></div>
+    </div>
+    <div class="seasons">
+      <article class="card" data-reveal>
+        <span class="n">Summer</span>
+        <h3>Peak season</h3>
+        <p>High intensity, six days a week. <span class="ph">[Season dates]</span></p>
+      </article>
+      <article class="card" data-reveal style="--d:1">
+        <span class="n">Off-season</span>
+        <h3>Blitz months</h3>
+        <p>Focused blitzes, then recruiting and training. Time off when you've hit your number. <span class="ph">[Blitz schedule]</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 STORIES ============ -->
+<section class="block glowbg" id="stories">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">07 · <b>Success stories</b></span>
+      <h2>Started here. <span class="neon">Bought something real.</span></h2>
+      <p>Where they came from, what they earned, and what they did with it.</p>
     </div>
     <!--
       SUCCESS STORIES
@@ -406,28 +672,28 @@ h3{line-height:.95}
           <span class="arrow" aria-hidden="true"></span>
           <div><small>Now</small><b class="ph">Current title</b></div>
         </div>
-        <p class="ph">Two or three sentences on their story: where they started, the moment it clicked, and what's different in their life now.</p>
+        <p class="ph">Two or three sentences: where they started, the moment it clicked, and what they bought or built with it.</p>
         <dl class="stats">
           <div><dt>First-year earnings</dt><dd data-count="" data-prefix="$">$—</dd></div>
-          <div><dt>Homes gone solar</dt><dd data-count="">—</dd></div>
-          <div><dt>Months to promotion</dt><dd data-count="">—</dd></div>
+          <div><dt>Best week</dt><dd data-count="">—</dd></div>
+          <div><dt>Assets owned</dt><dd data-count="">—</dd></div>
         </dl>
       </div>
     </article>
     <div class="minis">
       <article class="mini" data-reveal>
         <div class="mini-top"><div class="portrait sm" data-img=""><span>Rep</span></div><div><h3 class="ph">Rep name</h3><span class="from"><span class="ph">Previous job</span> → <span class="ph">Current title</span></span></div></div>
-        <p class="ph">"One line on what changed for them."</p>
+        <p class="ph">"One line on what they bought or built."</p>
         <div class="big"><b data-count="" data-prefix="$">$—</b><small>Stat label, like best month</small></div>
       </article>
       <article class="mini" data-reveal style="--d:1">
         <div class="mini-top"><div class="portrait sm" data-img=""><span>Rep</span></div><div><h3 class="ph">Rep name</h3><span class="from"><span class="ph">Previous job</span> → <span class="ph">Current title</span></span></div></div>
-        <p class="ph">"One line on what changed for them."</p>
-        <div class="big"><b data-count="">—</b><small>Stat label, like deals closed</small></div>
+        <p class="ph">"One line on what they bought or built."</p>
+        <div class="big"><b data-count="">—</b><small>Stat label, like rentals owned</small></div>
       </article>
       <article class="mini" data-reveal style="--d:2">
         <div class="mini-top"><div class="portrait sm" data-img=""><span>Rep</span></div><div><h3 class="ph">Rep name</h3><span class="from"><span class="ph">Previous job</span> → <span class="ph">Current title</span></span></div></div>
-        <p class="ph">"One line on what changed for them."</p>
+        <p class="ph">"One line on what they bought or built."</p>
         <div class="big"><b data-count="">—</b><small>Stat label, like reps on their team</small></div>
       </article>
     </div>
@@ -442,7 +708,7 @@ h3{line-height:.95}
     -->
     <div class="head" data-reveal style="margin:110px 0 44px">
       <span class="eyebrow">Rep interviews</span>
-      <h2 style="font-size:clamp(2.2rem,5vw,3.8rem)">Hear it from <span class="neon">the team.</span></h2>
+      <h2 style="font-size:clamp(2.4rem,5.4vw,4.6rem)">Hear it from <span class="neon">the team.</span></h2>
     </div>
     <div class="reels">
       <figure class="reel" data-reveal data-src="" data-poster="">
@@ -465,88 +731,63 @@ h3{line-height:.95}
   </div>
 </section>
 
-<section class="block glowbg" id="job">
+<!-- ============ 08 TRIPS ============ -->
+<section class="block" id="trips">
   <div class="wrap">
     <div class="head" data-reveal>
-      <span class="eyebrow">03 · <b>The job &amp; pay</b></span>
-      <h2>Straightforward work. <span class="neon">Serious upside.</span></h2>
-      <p>Door-to-door solar sales with Sunrun in Houston. Here's exactly what you sign up for.</p>
+      <span class="eyebrow">08 · <b>Incentive trips</b></span>
+      <h2>Earned on the doors. <span class="neon">Never bought.</span></h2>
+      <p>Hit the standard and you're on the plane. Every trip the team has taken, earned one door at a time.</p>
     </div>
-    <div class="job">
-      <article class="card" data-reveal>
-        <span class="n">01</span>
-        <h3>What you do</h3>
-        <p>Knock doors, present solar, close deals. Training provided. Most of the day is outside talking to homeowners.</p>
-      </article>
-      <article class="card" data-reveal style="--d:1">
-        <span class="n">02</span>
-        <h3>How you're paid</h3>
-        <!-- PAY STRUCTURE: replace with your real comp details. -->
-        <p>Commission-based, with overrides as you grow a team.</p>
-        <p class="ph">Your exact pay breakdown goes here.</p>
-      </article>
-      <article class="card" data-reveal style="--d:2">
-        <span class="n">03</span>
-        <h3>Where it goes</h3>
-        <p>Clear steps and real ownership.</p>
-        <div class="ladder"><span>Rep</span><em>→</em><span>Team lead</span><em>→</em><span>Your own office</span></div>
-      </article>
-    </div>
-    <dl class="facts" data-reveal>
-      <div><dt>What we sell</dt><dd>Sunrun home solar</dd></div>
-      <div><dt>Where</dt><dd>Houston, TX</dd></div>
-      <div><dt>Experience needed</dt><dd class="ph">Your requirement</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="block" id="growth">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <span class="eyebrow">04 · <b>The growth plan</b></span>
-      <h2>Where you start. <span class="neon">Where you go.</span></h2>
-      <p class="ph">One or two sentences introducing the plan go here.</p>
-    </div>
-    <!--
-      GROWTH PLAN
-      Four phases. Edit the timeframe, title, and bullet points in each.
-      Copy or delete a <div class="phase" data-reveal> block to change the number of phases.
-    -->
-    <div class="arc" data-reveal>
-      <div class="phase" data-reveal>
-        <div class="dot">01</div><span class="when ph">Timeframe</span><h3 class="ph">Phase name</h3>
-        <ul><li class="ph">Goal or milestone</li><li class="ph">Goal or milestone</li><li class="ph">What you earn or unlock</li></ul>
-      </div>
-      <div class="phase" data-reveal style="--d:1">
-        <div class="dot">02</div><span class="when ph">Timeframe</span><h3 class="ph">Phase name</h3>
-        <ul><li class="ph">Goal or milestone</li><li class="ph">Goal or milestone</li><li class="ph">What you earn or unlock</li></ul>
-      </div>
-      <div class="phase" data-reveal style="--d:2">
-        <div class="dot">03</div><span class="when ph">Timeframe</span><h3 class="ph">Phase name</h3>
-        <ul><li class="ph">Goal or milestone</li><li class="ph">Goal or milestone</li><li class="ph">What you earn or unlock</li></ul>
-      </div>
-      <div class="phase" data-reveal style="--d:3">
-        <div class="dot">04</div><span class="when ph">Timeframe</span><h3 class="ph">Phase name</h3>
-        <ul><li class="ph">Goal or milestone</li><li class="ph">Goal or milestone</li><li class="ph">What you earn or unlock</li></ul>
-      </div>
-    </div>
-    <div class="plan-note" data-reveal>
-      <p>Want the full breakdown? Talk to a leader and we'll walk you through every step.</p>
-      <a class="btn btn-ghost" href="#apply">Talk to a leader</a>
+    <!-- TRIPS: set data-img="images/trip.jpg" for a photo; change the names to real trips. -->
+    <div class="trips">
+      <article class="tile trip" data-reveal data-img=""><div class="bg"></div><span class="chip">Trip photo</span><div class="txt"><small>Trip 01</small><h3 class="ph">Destination</h3></div></article>
+      <article class="tile trip" data-reveal data-img="" style="--d:1"><div class="bg b2"></div><span class="chip">Trip photo</span><div class="txt"><small>Trip 02</small><h3 class="ph">Destination</h3></div></article>
+      <article class="tile trip" data-reveal data-img="" style="--d:2"><div class="bg b3"></div><span class="chip">Trip photo</span><div class="txt"><small>Trip 03</small><h3 class="ph">Destination</h3></div></article>
+      <article class="tile trip" data-reveal data-img="" style="--d:3"><div class="bg b4"></div><span class="chip">Trip photo</span><div class="txt"><small>Trip 04</small><h3 class="ph">Destination</h3></div></article>
     </div>
   </div>
 </section>
 
-<section class="block join glowbg" id="apply">
+<!-- ============ 09 FREEDOM MATH ============ -->
+<section class="block glowbg" id="freedom">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">09 · <b>Freedom math</b></span>
+      <h2>What's your <span class="neon">number?</span></h2>
+      <p>Your freedom number is what you'd need invested to live off the returns. Plug in your life and see how many deals a month it takes to get there.</p>
+    </div>
+    <div class="calc" data-reveal>
+      <form class="calc-in" id="calc" onsubmit="return false">
+        <label>Monthly cost of the life you want<input id="c-life" type="number" inputmode="numeric" min="0" step="100" value="5000"></label>
+        <label>Years to get there
+          <select id="c-years"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+        <label>Yearly return on investments
+          <select id="c-ret"><option value="0.05">Conservative · 5%</option><option value="0.07" selected>Base · 7%</option><option value="0.10">Optimistic · 10%</option></select></label>
+        <!-- PAY PER DEAL: set the default to Prime Time's typical pay per install. -->
+        <label>Your pay per deal<input id="c-deal" type="number" inputmode="numeric" min="0" step="50" value="3000"></label>
+        <label>Tax set-aside<select id="c-tax"><option value="0.2">20%</option><option value="0.25" selected>25%</option><option value="0.3">30%</option></select></label>
+      </form>
+      <div class="calc-out" aria-live="polite">
+        <div class="big-num"><small>Your freedom number</small><b id="o-free">$0</b></div>
+        <div class="out-row"><div><small>Invest each month</small><b id="o-inv">$0</b></div><div><small>Deals a month</small><b id="o-deals">0</b></div></div>
+        <p class="fine">Freedom number = yearly cost ÷ 4% safe withdrawal rate. Deals a month = (living costs + monthly investing), grossed up for taxes, ÷ pay per deal. Illustration only, not financial advice. Your pay per deal depends on your role and split.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 APPLY ============ -->
+<section class="block join" id="apply">
   <div class="wrap">
     <div class="copy" data-reveal>
-      <span class="eyebrow">05 · <b>Apply</b></span>
-      <h2>Ready for <span class="neon">after hours?</span></h2>
+      <span class="eyebrow">10 · <b>Apply</b></span>
+      <h2>Your prime time <span class="neon">starts now.</span></h2>
       <p>Drop your info. A Prime Time leader will reach out to set up a quick call.</p>
       <ul class="checks">
-        <li>Training provided</li>
-        <li>A clear path into leadership</li>
-        <li>A team that wants you to win</li>
+        <li>No experience needed</li>
+        <li>Training from day one</li>
+        <li>A clear path from rep to leader</li>
       </ul>
     </div>
     <form id="applyForm" novalidate data-reveal>
@@ -562,7 +803,7 @@ h3{line-height:.95}
           <option>This month</option>
         </select>
       </label>
-      <label for="f-why">Why Prime Time?<textarea id="f-why" name="why" placeholder="What are you looking for in your next move?"></textarea></label>
+      <label for="f-why">What would freedom look like for you?<textarea id="f-why" name="why" placeholder="A house, a rental, a business, more time with family…"></textarea></label>
       <button class="btn btn-neon" type="submit">Submit application <span aria-hidden="true">→</span></button>
       <p class="form-msg" id="form-msg" role="status"></p>
     </form>
@@ -573,9 +814,10 @@ h3{line-height:.95}
   <div class="bigword" aria-hidden="true">prime time</div>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Back to top"><img class="mark" src="assets/logo-mark.svg" alt=""><span class="word">Prime Time</span></a>
-    <small>Prime Time · Houston, TX · An independent sales team selling Sunrun solar. Sunrun is a trademark of Sunrun Inc. © <span id="yr">2026</span> Prime Time.</small>
+    <small>Prime Time · Houston, TX · An independent sales team selling Sunrun solar. Sunrun is a trademark of Sunrun Inc. Earnings vary with individual effort and results and are not guaranteed. © <span id="yr">2026</span> Prime Time.</small>
   </div>
 </footer>
+
 
 <script>
 /* Where applications go. Paste a Formspree / Google Apps Script / Zapier URL here. */
@@ -667,6 +909,29 @@ if(!calm && matchMedia('(pointer:fine)').matches){
       f.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)'; });
     f.addEventListener('pointerleave',()=>{ f.style.transform=''; });
   });
+}
+
+/* Growth plan tabs */
+{
+  const tabs=[...document.querySelectorAll('.ladder-tabs [role=tab]')];
+  const pick=t=>{ tabs.forEach(x=>{ const on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute('aria-controls')).hidden=!on; }); };
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>pick(t));
+    t.addEventListener('keydown',e=>{ const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return; e.preventDefault(); const n=tabs[(i+d+tabs.length)%tabs.length]; pick(n); n.focus(); });
+  });
+}
+
+/* Freedom calculator */
+{
+  const $=id=>document.getElementById(id), money=n=>'$'+Math.round(n).toLocaleString('en-US');
+  function calc(){
+    const life=Math.max(0,+$('c-life').value||0), yrs=+$('c-years').value, r=+$('c-ret').value, deal=Math.max(1,+$('c-deal').value||1), tax=+$('c-tax').value;
+    const target=life*12/0.04, rm=Math.pow(1+r,1/12)-1, n=yrs*12;
+    const inv=target*rm/(Math.pow(1+rm,n)-1);
+    const gross=(life+inv)/(1-tax);
+    $('o-free').textContent=money(target); $('o-inv').textContent=money(inv); $('o-deals').textContent=(Math.ceil(gross/deal*10)/10).toFixed(1);
+  }
+  document.getElementById('calc').addEventListener('input',calc); calc();
 }
 
 /* Application form */
